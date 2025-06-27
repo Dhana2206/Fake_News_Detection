@@ -2,7 +2,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { DeepfakeDetector } from "@/components/deepfake-detector"
 import { FakeNewsAnalyzer } from "@/components/fake-news-analyzer"
 import { SourceReputationAnalyzer } from "@/components/source-reputation-analyzer"
-import { ScanSearch, Newspaper, ExternalLink, ShieldCheck } from "lucide-react"
+import { HistoricalContextAnalyzer } from "@/components/historical-context-analyzer"
+import { ScanSearch, Newspaper, ExternalLink, ShieldCheck, History } from "lucide-react"
 
 export default function Home() {
   return (
@@ -13,7 +14,7 @@ export default function Home() {
           <div className="container mx-auto flex h-32 items-center justify-center text-center px-4 md:px-6">
             <div className="flex flex-col items-center space-y-2">
               <ShieldCheck className="h-12 w-12 text-primary" />
-              <h1 className="text-4xl font-bold tracking-tight sm:text-5xl bg-gradient-to-r from-primary via-blue-400 to-cyan-400 bg-clip-text text-transparent">
+              <h1 className="text-4xl font-bold tracking-tight sm:text-5xl bg-gradient-to-r from-primary via-purple-400 to-indigo-400 bg-clip-text text-transparent">
                 Veritas Vision
               </h1>
               <p className="text-lg text-muted-foreground">
@@ -27,7 +28,7 @@ export default function Home() {
       <main className="flex w-full flex-1 flex-col items-center py-8">
         <div className="container w-full max-w-5xl px-4 md:px-6">
           <Tabs defaultValue="deepfake" className="w-full">
-            <TabsList className="grid w-full grid-cols-1 sm:grid-cols-3 h-auto sm:h-14 rounded-xl bg-card border p-2">
+            <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 h-auto sm:h-14 rounded-xl bg-card border p-2">
               <TabsTrigger value="deepfake" className="text-base rounded-lg py-2.5 flex items-center gap-2 data-[state=active]:bg-primary/10 data-[state=active]:text-primary data-[state=active]:shadow-none">
                 <ScanSearch className="h-5 w-5" />
                 Deepfake Detector
@@ -40,6 +41,10 @@ export default function Home() {
                 <ExternalLink className="h-5 w-5" />
                 Source Checker
               </TabsTrigger>
+              <TabsTrigger value="history" className="text-base rounded-lg py-2.5 flex items-center gap-2 data-[state=active]:bg-primary/10 data-[state=active]:text-primary data-[state=active]:shadow-none">
+                <History className="h-5 w-5" />
+                Historical Context
+              </TabsTrigger>
             </TabsList>
             <TabsContent value="deepfake" className="mt-8">
               <DeepfakeDetector />
@@ -49,6 +54,9 @@ export default function Home() {
             </TabsContent>
             <TabsContent value="source" className="mt-8">
               <SourceReputationAnalyzer />
+            </TabsContent>
+            <TabsContent value="history" className="mt-8">
+              <HistoricalContextAnalyzer />
             </TabsContent>
           </Tabs>
         </div>

@@ -4,6 +4,7 @@
 import { analyzeUploadedMedia, type AnalyzeUploadedMediaOutput } from '@/ai/flows/analyze-uploaded-media';
 import { analyzeTextForFakeNews, type AnalyzeTextForFakeNewsOutput } from '@/ai/flows/analyze-text-for-fake-news';
 import { checkSourceReputation, type CheckSourceReputationOutput } from '@/ai/flows/check-source-reputation';
+import { provideHistoricalContext, type ProvideHistoricalContextOutput } from '@/ai/flows/provide-historical-context';
 
 const fileToDataUri = async (file: File): Promise<string> => {
     const arrayBuffer = await file.arrayBuffer();
@@ -95,6 +96,35 @@ export async function handleSourceReputationAnalysis(
 
     try {
         const result = await checkSourceReputation({ url });
+        return { result, error: null };
+    } catch (e) {
+        console.error(e);
+        const errorMessage = e instanceof Error ? e.message : 'An unknown error occurred.';
+        return { result: null, error: `An error occurred during analysis: ${errorMessage}` };
+    }
+}
+
+interface HistoricalContextAnalysisState {
+    result: ProvideHistoricalContextOutput | null;
+    error: string | null;
+}
+
+export async function handleHistoricalContextAnalysis(
+    prevState: HistoricalContextAnalysisState,
+    formData: FormData
+): Promise<HistoricalContextAnalysisState> {
+    const topic = formData.get('topic') as string;
+
+    if (!topic || topic.trim().length === 0) {
+        return { result: null, error: 'Please enter a topic to analyze.' };
+    }
+    
+    if (topic.trim().length < 3) {
+        return { result: null, error: 'Please enter a more specific topic.' };
+    }
+
+    try {
+        const result = await provideHistoricalContext({ topic });
         return { result, error: null };
     } catch (e) {
         console.error(e);
