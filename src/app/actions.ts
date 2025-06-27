@@ -4,7 +4,7 @@
 import { analyzeUploadedMedia, type AnalyzeUploadedMediaOutput } from '@/ai/flows/analyze-uploaded-media';
 import { analyzeTextForFakeNews, type AnalyzeTextForFakeNewsOutput } from '@/ai/flows/analyze-text-for-fake-news';
 import { checkSourceReputation, type CheckSourceReputationOutput } from '@/ai/flows/check-source-reputation';
-import { provideHistoricalContext, type ProvideHistoricalContextOutput } from '@/ai/flows/provide-historical-context';
+import { scanLiveNews, type ScanLiveNewsOutput } from '@/ai/flows/scan-live-news';
 
 const fileToDataUri = async (file: File): Promise<string> => {
     const arrayBuffer = await file.arrayBuffer();
@@ -104,27 +104,23 @@ export async function handleSourceReputationAnalysis(
     }
 }
 
-interface HistoricalContextAnalysisState {
-    result: ProvideHistoricalContextOutput | null;
+interface LiveNewsScanState {
+    result: ScanLiveNewsOutput | null;
     error: string | null;
 }
 
-export async function handleHistoricalContextAnalysis(
-    prevState: HistoricalContextAnalysisState,
+export async function handleLiveNewsScan(
+    prevState: LiveNewsScanState,
     formData: FormData
-): Promise<HistoricalContextAnalysisState> {
+): Promise<LiveNewsScanState> {
     const topic = formData.get('topic') as string;
 
     if (!topic || topic.trim().length === 0) {
-        return { result: null, error: 'Please enter a topic to analyze.' };
+        return { result: null, error: 'Please enter a topic to scan.' };
     }
     
-    if (topic.trim().length < 3) {
-        return { result: null, error: 'Please enter a more specific topic.' };
-    }
-
     try {
-        const result = await provideHistoricalContext({ topic });
+        const result = await scanLiveNews({ topic });
         return { result, error: null };
     } catch (e) {
         console.error(e);

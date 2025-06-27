@@ -102,7 +102,7 @@ export function DeepfakeDetector() {
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <Card className="bg-secondary/50">
+            <Card className="bg-background/50">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm font-medium text-muted-foreground">Verdict</CardTitle>
               </CardHeader>
@@ -112,7 +112,7 @@ export function DeepfakeDetector() {
                 </Badge>
               </CardContent>
             </Card>
-            <Card className="bg-secondary/50">
+            <Card className="bg-background/50">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm font-medium text-muted-foreground">Confidence Score</CardTitle>
               </CardHeader>
@@ -122,7 +122,7 @@ export function DeepfakeDetector() {
               </CardContent>
             </Card>
           </div>
-          <Card className="bg-secondary/50">
+          <Card className="bg-background/50">
             <CardHeader>
               <CardTitle>Detailed Report</CardTitle>
             </CardHeader>
@@ -140,16 +140,11 @@ export function DeepfakeDetector() {
   }
 
   return (
-    <Card key={formKey} className="w-full shadow-2xl bg-card/80 backdrop-blur-sm border-primary/20">
-      <CardHeader>
-        <CardTitle className="text-3xl">Upload Media for Analysis</CardTitle>
-        <CardDescription>Select an image or video file. Our AI will check for signs of manipulation.</CardDescription>
-      </CardHeader>
-      <CardContent>
+    <div key={formKey} className="w-full">
         <form action={formAction} className="space-y-6">
           <div className="space-y-2">
             <div className="flex items-center justify-center w-full">
-              <label htmlFor="media-upload" className="flex flex-col items-center justify-center w-full h-64 border-2 border-dashed border-primary/30 rounded-lg cursor-pointer bg-secondary/50 hover:bg-secondary/80 transition-colors relative group">
+              <label htmlFor="media-upload" className="flex flex-col items-center justify-center w-full h-64 border-2 border-dashed border-primary/30 rounded-lg cursor-pointer bg-card hover:bg-secondary/80 transition-colors relative group">
                 {preview === 'video' ? (
                   <div className="flex flex-col items-center justify-center pt-5 pb-6">
                       <svg xmlns="http://www.w3.org/2000/svg" className="w-12 h-12 mb-3 text-primary" viewBox="0 0 24 24" fill="currentColor"><path d="M10 16.5v-9l6 4.5z"></path><path d="M20 4.4v15.2a2 2 0 0 1-2.2 2H6.2a2 2 0 0 1-2.2-2V4.4a2 2 0 0 1 2.2-2h11.6a2 2 0 0 1 2.2 2zM18 6H6v12h12V6z"></path></svg>
@@ -174,7 +169,6 @@ export function DeepfakeDetector() {
             <SubmitButton disabled={!fileName} />
           </div>
         </form>
-      </CardContent>
-    </Card>
+    </div>
   );
 }
