@@ -1,0 +1,71 @@
+
+'use server';
+
+import { analyzeUploadedMedia, type AnalyzeUploadedMediaOutput } from '@/ai/flows/analyze-uploaded-media';
+import { analyzeTextForFakeNews, type AnalyzeTextForFakeNewsOutput } from '@/ai/flows/analyze-text-for-fake-news';
+
+const fileToDataUri = async (file: File): Promise<string> => {
+    const arrayBuffer = await file.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
+    return `data:${file.type};base64,${buffer.toString('base64')}`;
+};
+
+interface DeepfakeAnalysisState {
+    result: AnalyzeUploadedMediaOutput | null;
+    error: string | null;
+}
+
+export async function handleDeepfakeAnalysis(
+    prevState: DeepfakeAnalysisState,
+    formData: FormData
+): Promise<DeepfakeAnalysisState> {
+    const file = formData.get('media') as File;
+
+    if (!file || file.size === 0) {
+        return { result: null, error: 'Please select a file to analyze.' };
+    }
+    
+    // 50MB limit
+    if (file.size > 50 * 1024 * 1024) {
+        return { result: null, error: 'File size must be less than 50MB.' };
+    }
+
+    try {
+        const mediaDataUri = await fileToDataUri(file);
+        const result = await analyzeUploadedMedia({ mediaDataUri });
+        return { result, error: null };
+    } catch (e) {
+        console.error(e);
+        const errorMessage = e instanceof Error ? e.message : 'An unknown error occurred.';
+        return { result: null, error: `An error occurred during analysis: ${errorMessage}` };
+    }
+}
+
+interface FakeNewsAnalysisState {
+    result: AnalyzeTextForFakeNewsOutput | null;
+    error: string | null;
+}
+
+export async function handleFakeNewsAnalysis(
+    prevState: FakeNewsAnalysisState,
+    formData: FormData
+): Promise<FakeNewsAnalysisState> {
+    const text = formData.get('text') as string;
+
+    if (!text || text.trim().length === 0) {
+        return { result: null, error: 'Please enter text to analyze.' };
+    }
+    
+    if (text.trim().length < 50) {
+        return { result: null, error: 'Please enter at least 50 characters for a meaningful analysis.' };
+    }
+
+    try {
+        const result = await analyzeTextForFakeNews({ text });
+        return { result, error: null };
+    } catch (e) {
+        console.error(e);
+        const errorMessage = e instanceof Error ? e.message : 'An unknown error occurred.';
+        return { result: null, error: `An error occurred during analysis: ${errorMessage}` };
+    }
+}
