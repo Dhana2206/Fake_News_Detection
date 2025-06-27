@@ -30,13 +30,14 @@ import {
   MessageSquare,
   Info,
   Mail,
+  LogOut,
 } from 'lucide-react';
 import { Button } from './ui/button';
 
 const menuItems = [
     {
-        label: 'Home',
-        href: '/',
+        label: 'Dashboard',
+        href: '/dashboard',
         icon: Home,
     },
     {
@@ -140,12 +141,23 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 ))}
             </SidebarMenu>
             </SidebarContent>
+             <SidebarFooter className="p-4">
+                <SidebarSeparator className="mb-4" />
+                <SidebarMenuItem>
+                    <Link href="/" className='w-full'>
+                        <SidebarMenuButton className="w-full">
+                            <LogOut className="h-5 w-5" />
+                            <span>Sign Out</span>
+                        </SidebarMenuButton>
+                    </Link>
+                </SidebarMenuItem>
+            </SidebarFooter>
         </Sidebar>
         <SidebarInset>
             <header className="flex items-center justify-between p-4 border-b">
                 <SidebarTrigger className="md:hidden" />
                 <h1 className="text-xl font-semibold">
-                    {menuItems.find(item => item.href === pathname && item.href !== '/')?.label || 'Dashboard'}
+                    {menuItems.find(item => item.href === pathname)?.label || 'Dashboard'}
                 </h1>
                 <div></div>
             </header>
