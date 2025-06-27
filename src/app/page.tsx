@@ -1,11 +1,32 @@
+'use client';
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useToast } from "@/hooks/use-toast";
+import { useRouter } from "next/navigation";
+import type { FormEvent } from "react";
 
 export default function LoginPage() {
+    const { toast } = useToast();
+    const router = useRouter();
+
+    const handleSignUp = (e: FormEvent) => {
+        e.preventDefault();
+        toast({
+            title: "Account Created",
+            description: "You have successfully signed up. Redirecting to your dashboard...",
+        });
+        // Redirect to dashboard after a short delay to let user see the toast
+        setTimeout(() => {
+            router.push('/dashboard');
+        }, 1500);
+    };
+
     return (
         <div className="flex min-h-screen flex-col items-center justify-center bg-background p-4">
             <div className="w-full max-w-md">
@@ -16,32 +37,53 @@ export default function LoginPage() {
                                 <ShieldCheck className="h-8 w-8" />
                             </div>
                         </div>
-                        <CardTitle className="text-3xl">Welcome Back</CardTitle>
-                        <CardDescription>Sign in to access your Veritas Vision dashboard.</CardDescription>
+                        <CardTitle className="text-3xl">Welcome to Veritas Vision</CardTitle>
+                        <CardDescription>Sign in or create an account to continue.</CardDescription>
                     </CardHeader>
-                    <CardContent className="space-y-6">
-                        <div className="space-y-2">
-                            <Label htmlFor="email">Email</Label>
-                            <Input id="email" type="email" placeholder="john@example.com" required />
-                        </div>
-                        <div className="space-y-2">
-                            <div className="flex items-center justify-between">
-                                <Label htmlFor="password">Password</Label>
-                                <Link href="#" className="text-sm text-primary hover:underline">
-                                    Forgot password?
-                                </Link>
-                            </div>
-                            <Input id="password" type="password" required />
-                        </div>
-                        <Button type="submit" className="w-full" size="lg" asChild>
-                            <Link href="/dashboard">Login</Link>
-                        </Button>
-                        <div className="text-center text-sm text-muted-foreground">
-                            Don't have an account?{' '}
-                            <Link href="#" className="text-primary hover:underline font-semibold">
-                                Sign Up
-                            </Link>
-                        </div>
+                    <CardContent>
+                        <Tabs defaultValue="login" className="w-full">
+                            <TabsList className="grid w-full grid-cols-2">
+                                <TabsTrigger value="login">Login</TabsTrigger>
+                                <TabsTrigger value="signup">Sign Up</TabsTrigger>
+                            </TabsList>
+                            <TabsContent value="login" className="space-y-6 pt-6">
+                                <div className="space-y-2">
+                                    <Label htmlFor="login-email">Email</Label>
+                                    <Input id="login-email" type="email" placeholder="john@example.com" required />
+                                </div>
+                                <div className="space-y-2">
+                                    <div className="flex items-center justify-between">
+                                        <Label htmlFor="login-password">Password</Label>
+                                        <Link href="#" className="text-sm text-primary hover:underline">
+                                            Forgot password?
+                                        </Link>
+                                    </div>
+                                    <Input id="login-password" type="password" required />
+                                </div>
+                                <Button type="submit" className="w-full" size="lg" asChild>
+                                    <Link href="/dashboard">Login</Link>
+                                </Button>
+                            </TabsContent>
+                            <TabsContent value="signup" className="space-y-6 pt-6">
+                                <form onSubmit={handleSignUp} className="space-y-6">
+                                    <div className="space-y-2">
+                                        <Label htmlFor="signup-name">Full Name</Label>
+                                        <Input id="signup-name" placeholder="John Doe" required />
+                                    </div>
+                                    <div className="space-y-2">
+                                        <Label htmlFor="signup-email">Email</Label>
+                                        <Input id="signup-email" type="email" placeholder="john@example.com" required />
+                                    </div>
+                                    <div className="space-y-2">
+                                        <Label htmlFor="signup-password">Password</Label>
+                                        <Input id="signup-password" type="password" required />
+                                    </div>
+                                    <Button type="submit" className="w-full" size="lg">
+                                        Create Account
+                                    </Button>
+                                </form>
+                            </TabsContent>
+                        </Tabs>
                     </CardContent>
                 </Card>
             </div>
