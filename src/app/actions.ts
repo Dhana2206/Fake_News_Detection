@@ -3,6 +3,7 @@
 
 import { analyzeUploadedMedia, type AnalyzeUploadedMediaOutput } from '@/ai/flows/analyze-uploaded-media';
 import { analyzeTextForFakeNews, type AnalyzeTextForFakeNewsOutput } from '@/ai/flows/analyze-text-for-fake-news';
+import { checkSourceReputation, type CheckSourceReputationOutput } from '@/ai/flows/check-source-reputation';
 
 const fileToDataUri = async (file: File): Promise<string> => {
     const arrayBuffer = await file.arrayBuffer();
@@ -62,6 +63,38 @@ export async function handleFakeNewsAnalysis(
 
     try {
         const result = await analyzeTextForFakeNews({ text });
+        return { result, error: null };
+    } catch (e) {
+        console.error(e);
+        const errorMessage = e instanceof Error ? e.message : 'An unknown error occurred.';
+        return { result: null, error: `An error occurred during analysis: ${errorMessage}` };
+    }
+}
+
+interface SourceReputationAnalysisState {
+    result: CheckSourceReputationOutput | null;
+    error: string | null;
+}
+
+export async function handleSourceReputationAnalysis(
+    prevState: SourceReputationAnalysisState,
+    formData: FormData
+): Promise<SourceReputationAnalysisState> {
+    const url = formData.get('url') as string;
+
+    if (!url || url.trim().length === 0) {
+        return { result: null, error: 'Please enter a URL to analyze.' };
+    }
+    
+    try {
+        // Basic URL validation
+        new URL(url);
+    } catch (_) {
+        return { result: null, error: 'Please enter a valid URL.' };
+    }
+
+    try {
+        const result = await checkSourceReputation({ url });
         return { result, error: null };
     } catch (e) {
         console.error(e);

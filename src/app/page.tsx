@@ -1,7 +1,8 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { DeepfakeDetector } from "@/components/deepfake-detector"
 import { FakeNewsAnalyzer } from "@/components/fake-news-analyzer"
-import { ScanSearch, Newspaper } from "lucide-react"
+import { SourceReputationAnalyzer } from "@/components/source-reputation-analyzer"
+import { ScanSearch, Newspaper, ExternalLink } from "lucide-react"
 
 export default function Home() {
   return (
@@ -37,7 +38,7 @@ export default function Home() {
       <main className="flex w-full flex-1 flex-col items-center py-8">
         <div className="container w-full max-w-4xl px-4 md:px-6">
           <Tabs defaultValue="deepfake" className="w-full">
-            <TabsList className="grid w-full grid-cols-2 h-12 rounded-lg">
+            <TabsList className="grid w-full grid-cols-3 h-12 rounded-lg">
               <TabsTrigger value="deepfake" className="text-base rounded-md">
                 <ScanSearch className="mr-2 h-5 w-5" />
                 Deepfake Detector
@@ -46,12 +47,19 @@ export default function Home() {
                 <Newspaper className="mr-2 h-5 w-5" />
                 Fake News Analyzer
               </TabsTrigger>
+              <TabsTrigger value="source" className="text-base rounded-md">
+                <ExternalLink className="mr-2 h-5 w-5" />
+                Source Checker
+              </TabsTrigger>
             </TabsList>
             <TabsContent value="deepfake" className="mt-6">
               <DeepfakeDetector />
             </TabsContent>
             <TabsContent value="fakenews" className="mt-6">
               <FakeNewsAnalyzer />
+            </TabsContent>
+            <TabsContent value="source" className="mt-6">
+              <SourceReputationAnalyzer />
             </TabsContent>
           </Tabs>
         </div>
