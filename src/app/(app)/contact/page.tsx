@@ -20,7 +20,7 @@ export default function ContactPage() {
                         <CardContent>
                             <p className="text-muted-foreground">For general questions and information.</p>
                             <Button asChild variant="link" className="p-0 mt-2">
-                                <a href="mailto:contact@aegisinsight.app">contact@aegisinsight.app</a>
+                                <a href="mailto:contact@sentinelai.app">contact@sentinelai.app</a>
                             </Button>
                         </CardContent>
                     </Card>
@@ -44,7 +44,7 @@ export default function ContactPage() {
                         <CardContent>
                             <p className="text-muted-foreground">For business and partnership inquiries.</p>
                              <Button asChild variant="link" className="p-0 mt-2">
-                                <a href="mailto:partners@aegisinsight.app">partners@aegisinsight.app</a>
+                                <a href="mailto:partners@sentinelai.app">partners@sentinelai.app</a>
                             </Button>
                         </CardContent>
                     </Card>

@@ -7,13 +7,13 @@ export default function HowItWorksPage() {
         <Card>
             <CardHeader>
                 <CardTitle className="text-3xl">How It Works</CardTitle>
-                <CardDescription>Understanding the technology behind Aegis Insight.</CardDescription>
+                <CardDescription>Understanding the technology behind Sentinel AI.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-8">
                 <div className="space-y-4">
                     <h3 className="text-2xl font-semibold flex items-center gap-3"><Bot className="w-8 h-8 text-primary" /> Core AI Engine</h3>
                     <p className="text-muted-foreground">
-                        Aegis Insight is powered by Google's state-of-the-art generative AI models, including the Gemini family. These large language models (LLMs) have been trained on vast amounts of text, image, and video data, enabling them to understand and analyze content with a high degree of nuance. We leverage this power through Genkit, a flexible framework for building production-ready AI applications.
+                        Sentinel AI is powered by Google's state-of-the-art generative AI models, including the Gemini family. These large language models (LLMs) have been trained on vast amounts of text, image, and video data, enabling them to understand and analyze content with a high degree of nuance. We leverage this power through Genkit, a flexible framework for building production-ready AI applications.
                     </p>
                 </div>
                 
