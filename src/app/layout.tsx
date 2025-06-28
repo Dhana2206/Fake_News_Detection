@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'Veritas Vision',
+  title: 'Aegis Insight',
   description: 'AI-powered Deepfake and Fake News Detection',
 };
 

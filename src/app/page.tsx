@@ -60,7 +60,7 @@ export default function LoginPage() {
                                 <ShieldCheck className="h-8 w-8" />
                             </div>
                         </div>
-                        <CardTitle className="text-3xl">Welcome to Veritas Vision</CardTitle>
+                        <CardTitle className="text-3xl">Welcome to Aegis Insight</CardTitle>
                         <CardDescription>Sign in or create an account to continue.</CardDescription>
                     </CardHeader>
                     <CardContent>
