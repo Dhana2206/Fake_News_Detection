@@ -2,8 +2,27 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { ShieldCheck, ScanSearch, Newspaper, Cpu, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 
 export default function DashboardPage() {
+    const features = [
+    {
+      icon: ScanSearch,
+      title: "Deepfake Detector",
+      description: "Upload an image or video to analyze it for signs of AI manipulation and deepfakes.",
+    },
+    {
+      icon: Newspaper,
+      title: "Fake News Checker",
+      description: "Verify the authenticity of news articles and text content by pasting text or a URL.",
+    },
+    {
+      icon: Cpu,
+      title: "Live News Scanner",
+      description: "Get real-time analysis on trending news topics to stay ahead of misinformation campaigns.",
+    }
+  ];
+
   return (
     <div className="flex flex-col flex-1">
       <main className="flex-1 p-4 md:p-6 lg:p-8">
@@ -28,47 +47,31 @@ export default function DashboardPage() {
 
           <section className="py-16 md:py-24">
             <h2 className="text-3xl font-bold text-center mb-12">Our Features</h2>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <Card className="text-center">
-                <CardHeader>
-                  <div className="mx-auto bg-primary/10 p-4 rounded-full w-fit">
-                    <ScanSearch className="h-8 w-8 text-primary" />
-                  </div>
-                  <CardTitle className="mt-4">Deepfake Detector</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <CardDescription>
-                    Upload an image or video to analyze it for signs of AI manipulation and deepfakes.
-                  </CardDescription>
-                </CardContent>
-              </Card>
-              <Card className="text-center">
-                <CardHeader>
-                  <div className="mx-auto bg-primary/10 p-4 rounded-full w-fit">
-                    <Newspaper className="h-8 w-8 text-primary" />
-                  </div>
-                  <CardTitle className="mt-4">Fake News Checker</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <CardDescription>
-                    Verify the authenticity of news articles and text content by pasting text or a URL.
-                  </CardDescription>
-                </CardContent>
-              </Card>
-              <Card className="text-center">
-                <CardHeader>
-                  <div className="mx-auto bg-primary/10 p-4 rounded-full w-fit">
-                    <Cpu className="h-8 w-8 text-primary" />
-                  </div>
-                  <CardTitle className="mt-4">Live News Scanner</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <CardDescription>
-                    Get real-time analysis on trending news topics to stay ahead of misinformation campaigns.
-                  </CardDescription>
-                </CardContent>
-              </Card>
-            </div>
+             <Carousel className="w-full max-w-xs sm:max-w-md md:max-w-2xl lg:max-w-4xl mx-auto" opts={{ loop: true }}>
+              <CarouselContent>
+                {features.map((feature, index) => (
+                  <CarouselItem key={index}>
+                    <div className="p-1">
+                      <Card className="text-center h-full flex flex-col justify-between min-h-[250px]">
+                        <CardHeader>
+                          <div className="mx-auto bg-primary/10 p-4 rounded-full w-fit">
+                            <feature.icon className="h-8 w-8 text-primary" />
+                          </div>
+                          <CardTitle className="mt-4">{feature.title}</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                          <CardDescription>
+                            {feature.description}
+                          </CardDescription>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <CarouselPrevious className="hidden md:flex" />
+              <CarouselNext className="hidden md:flex" />
+            </Carousel>
           </section>
         </div>
       </main>
