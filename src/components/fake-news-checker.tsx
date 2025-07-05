@@ -118,7 +118,7 @@ export function FakeNewsChecker() {
         <CardContent className="space-y-6">
           <Card className="bg-background/50">
             <CardHeader>
-              <CardTitle className="text-sm font-medium text-muted-foreground">{isTextResult ? 'Trust Score' : 'Reputation Score'}</CardTitle>
+              <CardTitle className="text-sm font-medium text-muted-foreground">{isTextResult ? 'Content Credibility Score' : 'Source Trust Index'}</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="flex items-baseline space-x-3">

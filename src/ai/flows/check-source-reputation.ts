@@ -30,11 +30,11 @@ const prompt = ai.definePrompt({
   name: 'checkSourceReputationPrompt',
   input: {schema: CheckSourceReputationInputSchema},
   output: {schema: CheckSourceReputationOutputSchema},
-  prompt: `You are an expert media analyst specializing in evaluating the credibility and bias of news sources. Analyze the reputation of the source from the following URL.
+  prompt: `You are an expert media analyst responsible for maintaining a Source Trust Index. Your task is to analyze the reputation of the source from the following URL.
 
 URL: {{{url}}}
 
-Based on your existing knowledge about online domains and news outlets, provide a reputation score, a summary of the source, and an analysis of its known biases. The reputation score should be between 0 (highly untrustworthy) and 1 (highly trustworthy).
+Based on your existing knowledge about online domains and news outlets, provide a reputation score, a summary of the source, and an analysis of its known biases. This score contributes to our Source Trust Index and should be between 0 (highly untrustworthy) and 1 (highly trustworthy).
 
 Output in JSON format.
 `,
