@@ -43,15 +43,15 @@ export type ScanLiveNewsOutput = z.infer<typeof ScanLiveNewsOutputSchema>;
 async function getMockTrendingArticles(topic: string, count: number) {
   const articles = [];
   for (let i = 0; i < count; i++) {
-    const title = faker.lorem.sentence({ min: 5, max: 15 });
+    const title = `${topic.charAt(0).toUpperCase() + topic.slice(1)} Report: ${faker.company.catchPhrase()}`;
     const hasImage = faker.datatype.boolean();
     articles.push({
       title,
       source: faker.company.name(),
       url: faker.internet.url(),
-      summary: faker.lorem.paragraph(),
+      summary: `A new development in ${topic.toLowerCase()} indicates that you can ${faker.hacker.verb()} the ${faker.hacker.noun()} and it will ${faker.hacker.verb()} the ${faker.hacker.noun()}.`,
       trustScore: faker.number.float({ min: 0.1, max: 1, precision: 0.01 }),
-      analysis: faker.lorem.sentence(),
+      analysis: `The linguistic patterns suggest a high degree of ${faker.company.bsAdjective()} buzzwords. We must ${faker.hacker.verb()} the primary ${faker.hacker.noun()}.`,
       imageUrl: hasImage ? `https://placehold.co/600x400.png` : undefined,
       imageAnalysis: hasImage ? {
         isDeepfake: faker.datatype.boolean({ probability: 0.3 }),
