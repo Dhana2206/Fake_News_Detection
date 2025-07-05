@@ -31,7 +31,6 @@ import {
   Mail,
   LogOut,
 } from 'lucide-react';
-import { Button } from './ui/button';
 
 const menuItems = [
     {
@@ -154,11 +153,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </Sidebar>
         <SidebarInset>
             <header className="flex items-center justify-between p-4 border-b">
-                <SidebarTrigger className="md:hidden" />
-                <h1 className="text-xl font-semibold">
-                    {menuItems.find(item => item.href === pathname)?.label || 'Dashboard'}
-                </h1>
-                <div></div>
+                <div className="flex items-center gap-4">
+                  <SidebarTrigger />
+                  <h1 className="text-xl font-semibold">
+                      {menuItems.find(item => item.href === pathname)?.label || 'Dashboard'}
+                  </h1>
+                </div>
             </header>
             {children}
         </SidebarInset>
