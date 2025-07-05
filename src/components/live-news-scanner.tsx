@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useFormState, useFormStatus } from 'react-dom';
+import Image from 'next/image';
 import { handleLiveNewsScan } from '@/app/actions';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -89,16 +90,48 @@ export function LiveNewsScanner() {
                                         </div>
                                     </div>
                                 </AccordionTrigger>
-                                <AccordionContent className="space-y-4">
-                                    <p className="text-sm text-muted-foreground">{article.summary}</p>
+                                <AccordionContent className="space-y-4 p-4">
+                                    {article.imageUrl && (
+                                        <div className="grid md:grid-cols-2 gap-4 items-start">
+                                            <div className="relative aspect-video">
+                                                <Image src={article.imageUrl} alt={article.title} layout="fill" objectFit="cover" className="rounded-md" data-ai-hint="news media" />
+                                            </div>
+                                            {article.imageAnalysis ? (
+                                                <Card className="bg-background/50 h-full">
+                                                    <CardHeader className="pb-2 pt-4">
+                                                        <CardTitle className="text-base flex items-center gap-2">
+                                                            {article.imageAnalysis.isDeepfake ? <ShieldAlert className="h-5 w-5 text-destructive" /> : <ShieldCheck className="h-5 w-5 text-green-500" />}
+                                                            Image Analysis
+                                                        </CardTitle>
+                                                    </CardHeader>
+                                                    <CardContent className="pb-4">
+                                                        <p className={`font-semibold ${article.imageAnalysis.isDeepfake ? 'text-destructive' : 'text-green-500'}`}>
+                                                            {article.imageAnalysis.isDeepfake ? 'Potential Deepfake' : 'Likely Authentic'}
+                                                        </p>
+                                                        <p className="text-sm text-muted-foreground mt-2">Confidence: {Math.round(article.imageAnalysis.confidence * 100)}%</p>
+                                                        <Progress value={Math.round(article.imageAnalysis.confidence * 100)} className="mt-1 h-2" indicatorClassName={article.imageAnalysis.isDeepfake ? 'bg-destructive' : 'bg-green-500'} />
+                                                    </CardContent>
+                                                </Card>
+                                            ) : (
+                                              <div className="flex items-center justify-center h-full bg-secondary rounded-md">
+                                                <p className="text-muted-foreground text-sm">No image analysis available.</p>
+                                              </div>
+                                            )}
+                                        </div>
+                                    )}
+
+                                    <p className="text-sm text-muted-foreground pt-2">{article.summary}</p>
+                                    
                                     <div>
-                                        <p className="text-sm font-medium">Trust Score: <span className={color}>{level} ({scorePercent}%)</span></p>
+                                        <p className="text-sm font-medium">Text Trust Score: <span className={color}>{level} ({scorePercent}%)</span></p>
                                         <Progress value={scorePercent} className="mt-2 h-2" indicatorClassName={indicatorClass} />
                                     </div>
+                                    
                                     <div>
-                                        <p className="text-sm font-medium">AI Analysis</p>
+                                        <p className="text-sm font-medium">AI Text Analysis</p>
                                         <p className="text-sm text-muted-foreground font-mono bg-secondary p-2 rounded-md mt-1">{article.analysis}</p>
                                     </div>
+                                    
                                     <Button asChild variant="link" className='p-0 h-auto'>
                                         <a href={article.url} target="_blank" rel="noopener noreferrer">
                                             Read Full Article <ExternalLink className='ml-2 h-4 w-4'/>

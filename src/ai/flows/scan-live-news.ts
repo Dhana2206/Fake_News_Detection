@@ -24,6 +24,11 @@ const ArticleSchema = z.object({
   summary: z.string().describe('A brief summary of the article.'),
   trustScore: z.number().min(0).max(1).describe('A trust score for the article content and source, from 0 to 1.'),
   analysis: z.string().describe('A brief analysis of potential bias or misinformation flags.'),
+  imageUrl: z.string().url().optional().describe('URL for the main image of the article.'),
+  imageAnalysis: z.object({
+    isDeepfake: z.boolean(),
+    confidence: z.number().min(0).max(1),
+  }).optional().describe('An analysis of the article\'s main image for potential manipulation.')
 });
 
 const ScanLiveNewsOutputSchema = z.object({
@@ -33,11 +38,13 @@ export type ScanLiveNewsOutput = z.infer<typeof ScanLiveNewsOutputSchema>;
 
 // This is a mock function that uses faker to generate fake news articles.
 // In a real application, you would replace this with a call to a real news API
-// and then run each article through your analysis flows.
+// and then for each article with an image, you would fetch the image and run it
+// through the analyzeUploadedMedia flow to get a deepfake analysis.
 async function getMockTrendingArticles(topic: string, count: number) {
   const articles = [];
   for (let i = 0; i < count; i++) {
     const title = faker.lorem.sentence({ min: 5, max: 15 });
+    const hasImage = faker.datatype.boolean();
     articles.push({
       title,
       source: faker.company.name(),
@@ -45,6 +52,11 @@ async function getMockTrendingArticles(topic: string, count: number) {
       summary: faker.lorem.paragraph(),
       trustScore: faker.number.float({ min: 0.1, max: 1, precision: 0.01 }),
       analysis: faker.lorem.sentence(),
+      imageUrl: hasImage ? `https://placehold.co/600x400.png` : undefined,
+      imageAnalysis: hasImage ? {
+        isDeepfake: faker.datatype.boolean({ probability: 0.3 }),
+        confidence: faker.number.float({ min: 0.5, max: 1, precision: 0.01 }),
+      } : undefined,
     });
   }
   return { articles };
