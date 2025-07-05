@@ -139,7 +139,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 ))}
             </SidebarMenu>
             </SidebarContent>
-             <SidebarFooter className="p-4">
+             <SidebarFooter className="p-4 mt-auto">
                 <SidebarSeparator className="mb-4" />
                 <SidebarMenuItem>
                     <Link href="/" className='w-full'>
