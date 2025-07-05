@@ -135,7 +135,7 @@ export function FakeNewsChecker() {
               <CardTitle>{isTextResult ? 'Detailed Analysis' : 'Source Summary'}</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-muted-foreground whitespace-pre-wrap font-mono">{isTextResult ? result.analysis : result.summary}</p>
+              <p className="text-sm text-muted-foreground whitespace-pre-wrap font-mono bg-secondary p-3 rounded-md">{isTextResult ? result.analysis : result.summary}</p>
             </CardContent>
           </Card>
 
@@ -174,7 +174,7 @@ export function FakeNewsChecker() {
                <CardTitle>Known Biases</CardTitle>
              </CardHeader>
              <CardContent>
-               <p className="text-sm text-muted-foreground whitespace-pre-wrap font-mono">{result.knownBiases}</p>
+               <p className="text-sm text-muted-foreground whitespace-pre-wrap font-mono bg-secondary p-3 rounded-md">{result.knownBiases}</p>
              </CardContent>
            </Card>
           )}
