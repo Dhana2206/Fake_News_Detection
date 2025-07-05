@@ -19,8 +19,8 @@ const faqItems = [
         answer: "The Live News Scanner takes a topic you provide and searches for currently trending articles related to it from various news sources. It then provides a quick summary and trust analysis for each article, allowing you to get a broad overview of the media landscape on a specific issue."
     },
     {
-        question: "Can Sentinel AI detect all fakes with 100% accuracy?",
-        answer: "While our AI models are highly advanced, no detection tool can be 100% accurate. New methods for creating deepfakes and misinformation are constantly emerging. Sentinel AI is a powerful tool to assist your judgment, but critical thinking and cross-referencing sources remain important."
+        question: "Can RealReport detect all fakes with 100% accuracy?",
+        answer: "While our AI models are highly advanced, no detection tool can be 100% accurate. New methods for creating deepfakes and misinformation are constantly emerging. RealReport is a powerful tool to assist your judgment, but critical thinking and cross-referencing sources remain important."
     },
     {
         question: "Is my data safe when I use this service?",
@@ -34,7 +34,7 @@ export default function UserGuidePage() {
             <Card>
                 <CardHeader>
                     <CardTitle className="text-3xl">User Guide & FAQ</CardTitle>
-                    <CardDescription>Find answers to common questions about using Sentinel AI.</CardDescription>
+                    <CardDescription>Find answers to common questions about using RealReport.</CardDescription>
                 </CardHeader>
                 <CardContent>
                     <Accordion type="single" collapsible className="w-full">

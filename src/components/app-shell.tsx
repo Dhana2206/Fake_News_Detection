@@ -115,7 +115,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                         <ShieldCheck />
                     </div>
                     <div className="flex flex-col">
-                        <h2 className="text-lg font-semibold text-sidebar-foreground">Sentinel AI</h2>
+                        <h2 className="text-lg font-semibold text-sidebar-foreground">RealReport</h2>
                     </div>
                 </div>
             </SidebarHeader>
