@@ -30,6 +30,7 @@ import {
   Info,
   Mail,
   LogOut,
+  AtSign,
 } from 'lucide-react';
 
 const menuItems = [
@@ -56,6 +57,11 @@ const menuItems = [
         label: 'Live News Scanner',
         href: '/live-news-scanner',
         icon: Flame,
+    },
+    {
+        label: 'Social Media Scanner',
+        href: '/social-media-scanner',
+        icon: AtSign,
     },
     {
         label: 'Report Summary',
@@ -118,7 +124,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     </div>
                 </div>
             </SidebarHeader>
-            <SidebarContent className="p-4">
+            <SidebarContent className="p-4 scrollbar-hide">
             <SidebarMenu>
                 {menuItems.map((item, index) => (
                     item.isHeader ? (

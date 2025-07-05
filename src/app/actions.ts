@@ -5,6 +5,7 @@ import { analyzeUploadedMedia, type AnalyzeUploadedMediaOutput } from '@/ai/flow
 import { analyzeTextForFakeNews, type AnalyzeTextForFakeNewsOutput } from '@/ai/flows/analyze-text-for-fake-news';
 import { checkSourceReputation, type CheckSourceReputationOutput } from '@/ai/flows/check-source-reputation';
 import { scanLiveNews, type ScanLiveNewsOutput } from '@/ai/flows/scan-live-news';
+import { scanSocialMedia, type ScanSocialMediaOutput } from '@/ai/flows/scan-social-media';
 
 const fileToDataUri = async (file: File): Promise<string> => {
     const arrayBuffer = await file.arrayBuffer();
@@ -121,6 +122,31 @@ export async function handleLiveNewsScan(
     
     try {
         const result = await scanLiveNews({ topic });
+        return { result, error: null };
+    } catch (e) {
+        console.error(e);
+        const errorMessage = e instanceof Error ? e.message : 'An unknown error occurred.';
+        return { result: null, error: `An error occurred during analysis: ${errorMessage}` };
+    }
+}
+
+interface SocialMediaScanState {
+    result: ScanSocialMediaOutput | null;
+    error: string | null;
+}
+
+export async function handleSocialMediaScan(
+    prevState: SocialMediaScanState,
+    formData: FormData
+): Promise<SocialMediaScanState> {
+    const topic = formData.get('topic') as string;
+
+    if (!topic || topic.trim().length === 0) {
+        return { result: null, error: 'Please enter a topic to scan.' };
+    }
+    
+    try {
+        const result = await scanSocialMedia({ topic });
         return { result, error: null };
     } catch (e) {
         console.error(e);
