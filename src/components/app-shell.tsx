@@ -32,6 +32,7 @@ import {
   LogOut,
   AtSign,
   Puzzle,
+  Siren,
 } from 'lucide-react';
 
 const menuItems = [
@@ -63,6 +64,11 @@ const menuItems = [
         label: 'Social Media Scanner',
         href: '/social-media-scanner',
         icon: AtSign,
+    },
+    {
+        label: 'Alert System',
+        href: '/alert-system',
+        icon: Siren,
     },
     {
         label: 'Report Summary',
