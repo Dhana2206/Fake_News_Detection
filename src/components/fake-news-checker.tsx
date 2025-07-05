@@ -11,6 +11,8 @@ import { Loader2, Sparkles, RefreshCcw, ShieldAlert, ShieldCheck, ExternalLink, 
 import { useToast } from '@/hooks/use-toast';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 import { Input } from './ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
+import { Label } from './ui/label';
 
 const initialTextState = { result: null, error: null };
 const initialUrlState = { result: null, error: null };
@@ -194,6 +196,22 @@ export function FakeNewsChecker() {
             </TabsList>
             <TabsContent value="text">
                 <form action={textFormAction} className="space-y-6 mt-4">
+                    <div className="space-y-2">
+                        <Label htmlFor="language-select">Analysis Language</Label>
+                        <Select name="language" defaultValue="English">
+                            <SelectTrigger id="language-select" className="bg-card">
+                                <SelectValue placeholder="Select a language..." />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="English">English</SelectItem>
+                                <SelectItem value="Hindi">Hindi (हिन्दी)</SelectItem>
+                                <SelectItem value="Telugu">Telugu (తెలుగు)</SelectItem>
+                                <SelectItem value="Tamil">Tamil (தமிழ்)</SelectItem>
+                                <SelectItem value="Spanish">Spanish (Español)</SelectItem>
+                                <SelectItem value="French">French (Français)</SelectItem>
+                            </SelectContent>
+                        </Select>
+                    </div>
                     <Textarea
                         name="text"
                         placeholder="Paste your text here... (minimum 50 characters)"

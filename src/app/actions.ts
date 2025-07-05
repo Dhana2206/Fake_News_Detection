@@ -54,6 +54,7 @@ export async function handleFakeNewsAnalysis(
     formData: FormData
 ): Promise<FakeNewsAnalysisState> {
     const text = formData.get('text') as string;
+    const language = formData.get('language') as string;
 
     if (!text || text.trim().length === 0) {
         return { result: null, error: 'Please enter text to analyze.' };
@@ -64,7 +65,7 @@ export async function handleFakeNewsAnalysis(
     }
 
     try {
-        const result = await analyzeTextForFakeNews({ text });
+        const result = await analyzeTextForFakeNews({ text, language });
         return { result, error: null };
     } catch (e) {
         console.error(e);

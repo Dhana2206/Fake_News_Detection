@@ -13,6 +13,7 @@ import { factCheckTool } from '@/ai/tools/fact-check-tool';
 
 const AnalyzeTextForFakeNewsInputSchema = z.object({
   text: z.string().describe('The text content to analyze for fake news.'),
+  language: z.string().optional().default('English').describe('The language for the analysis and output.'),
 });
 export type AnalyzeTextForFakeNewsInput = z.infer<typeof AnalyzeTextForFakeNewsInputSchema>;
 
@@ -43,6 +44,8 @@ const prompt = ai.definePrompt({
   prompt: `You are an expert in identifying fake news and misinformation. Analyze the following text and provide a trust score and detailed analysis.
 
 Text: {{{text}}}
+
+Your entire analysis and output, including the 'analysis' field and all fields within 'factChecks', must be in {{{language}}}.
 
 First, identify any specific, verifiable claims within the text. For each distinct claim, you must use the 'factCheck' tool to verify it.
 
