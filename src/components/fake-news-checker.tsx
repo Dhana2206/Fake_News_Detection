@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { Loader2, Sparkles, RefreshCcw, ShieldAlert, ShieldCheck, ExternalLink } from 'lucide-react';
+import { Loader2, Sparkles, RefreshCcw, ShieldAlert, ShieldCheck, ExternalLink, FileCheck2, XCircle, AlertTriangle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 import { Input } from './ui/input';
@@ -37,6 +37,21 @@ const getScoreInfo = (score: number): { level: string; color: string; indicatorC
   if (score < 0.4) return { level: 'Low Trust', color: 'text-destructive', indicatorClass: 'bg-destructive', Icon: ShieldAlert };
   if (score < 0.7) return { level: 'Medium Trust', color: 'text-orange-500', indicatorClass: 'bg-orange-500', Icon: ShieldAlert };
   return { level: 'High Trust', color: 'text-green-500', indicatorClass: 'bg-green-500', Icon: ShieldCheck };
+};
+
+
+// New helper for fact check results
+const getFactCheckInfo = (rating: string): { color: string; Icon: React.ElementType; borderColor: string } => {
+    switch (rating.toLowerCase()) {
+        case 'true':
+            return { color: 'text-green-500', Icon: ShieldCheck, borderColor: 'border-green-500' };
+        case 'false':
+            return { color: 'text-destructive', Icon: XCircle, borderColor: 'border-destructive' };
+        case 'misleading':
+            return { color: 'text-orange-500', Icon: AlertTriangle, borderColor: 'border-orange-500' };
+        default: // 'unproven' or other
+            return { color: 'text-muted-foreground', Icon: FileCheck2, borderColor: 'border-muted-foreground' };
+    }
 };
 
 
@@ -120,6 +135,35 @@ export function FakeNewsChecker() {
               <p className="text-sm text-muted-foreground whitespace-pre-wrap font-mono">{isTextResult ? result.analysis : result.summary}</p>
             </CardContent>
           </Card>
+
+          {isTextResult && result.factChecks && result.factChecks.length > 0 && (
+            <Card className="bg-background/50">
+              <CardHeader>
+                <CardTitle>Fact-Checking Results</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-6">
+                  {result.factChecks.map((check: any, index: number) => {
+                    const { color: factColor, Icon: FactIcon, borderColor } = getFactCheckInfo(check.rating);
+                    return (
+                      <div key={index} className={`border-l-4 ${borderColor} pl-4`}>
+                        <p className="font-semibold italic text-muted-foreground">Claim: "{check.claim}"</p>
+                        <div className="flex items-center gap-2 mt-2">
+                            <FactIcon className={`h-5 w-5 ${factColor}`} />
+                            <p className={`font-semibold ${factColor}`}>{check.rating}</p>
+                            <span className="text-muted-foreground">via</span>
+                            <a href={check.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline flex items-center gap-1">
+                                {check.source} <ExternalLink className="h-3 w-3" />
+                            </a>
+                        </div>
+                        <p className="text-sm text-muted-foreground mt-2 pl-1">{check.summary}</p>
+                      </div>
+                    )
+                  })}
+                </div>
+              </CardContent>
+            </Card>
+          )}
 
           {!isTextResult && (
              <Card className="bg-background/50">
