@@ -2,7 +2,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { ShieldCheck, ScanSearch, Newspaper, Cpu, ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 
 export default function DashboardPage() {
     const features = [
@@ -47,31 +46,23 @@ export default function DashboardPage() {
 
           <section className="py-16 md:py-24">
             <h2 className="text-3xl font-bold text-center mb-12">Our Features</h2>
-             <Carousel className="w-full max-w-xs sm:max-w-md md:max-w-2xl lg:max-w-4xl mx-auto" opts={{ loop: true }}>
-              <CarouselContent>
-                {features.map((feature, index) => (
-                  <CarouselItem key={index}>
-                    <div className="p-1">
-                      <Card className="text-center h-full flex flex-col justify-between min-h-[250px]">
-                        <CardHeader>
-                          <div className="mx-auto bg-primary/10 p-4 rounded-full w-fit">
-                            <feature.icon className="h-8 w-8 text-primary" />
-                          </div>
-                          <CardTitle className="mt-4">{feature.title}</CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                          <CardDescription>
-                            {feature.description}
-                          </CardDescription>
-                        </CardContent>
-                      </Card>
+             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+              {features.map((feature, index) => (
+                <Card key={index} className="text-center h-full flex flex-col justify-between min-h-[280px] p-2">
+                  <CardHeader>
+                    <div className="mx-auto bg-primary/10 p-4 rounded-full w-fit">
+                      <feature.icon className="h-8 w-8 text-primary" />
                     </div>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-              <CarouselPrevious className="left-2" />
-              <CarouselNext className="right-2" />
-            </Carousel>
+                    <CardTitle className="mt-4">{feature.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <CardDescription>
+                      {feature.description}
+                    </CardDescription>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
           </section>
         </div>
       </main>
