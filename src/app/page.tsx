@@ -60,7 +60,7 @@ export default function LoginPage() {
                                 <ShieldCheck className="h-8 w-8" />
                             </div>
                         </div>
-                        <CardTitle className="text-3xl">Welcome to RealReport</CardTitle>
+                        <CardTitle className="text-3xl">Welcome to the Fake News Detection System</CardTitle>
                         <CardDescription>Sign in or create an account to continue.</CardDescription>
                     </CardHeader>
                     <CardContent>

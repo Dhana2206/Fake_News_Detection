@@ -11,7 +11,7 @@ export default function DashboardPage() {
           <section className="text-center py-16 md:py-24 lg:py-32 bg-card rounded-2xl shadow-lg border">
             <ShieldCheck className="mx-auto h-16 w-16 text-primary mb-4" />
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-primary">
-              Welcome to RealReport
+              Welcome to the Fake News Detection System
             </h1>
             <p className="mt-4 max-w-2xl mx-auto text-lg md:text-xl text-muted-foreground">
               Your AI-powered shield against digital deception. We provide state-of-the-art tools to detect deepfakes, analyze fake news, and verify information authenticity in real-time.
@@ -74,7 +74,7 @@ export default function DashboardPage() {
       </main>
       <footer className="w-full mt-auto py-6 px-4 md:px-6 border-t bg-card">
           <p className="text-center text-sm text-muted-foreground">
-            © {new Date().getFullYear()} RealReport. All Rights Reserved.
+            © {new Date().getFullYear()} Fake News Detection System. All Rights Reserved.
           </p>
       </footer>
     </div>

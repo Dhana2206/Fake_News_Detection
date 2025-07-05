@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'RealReport',
+  title: 'Fake News Detection System',
   description: 'AI-powered Deepfake and Fake News Detection',
 };
 
