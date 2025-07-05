@@ -31,6 +31,7 @@ import {
   Mail,
   LogOut,
   AtSign,
+  Puzzle,
 } from 'lucide-react';
 
 const menuItems = [
@@ -86,6 +87,11 @@ const menuItems = [
         label: 'Dataset & Sources',
         href: '/dataset-sources',
         icon: Database,
+    },
+    {
+        label: 'Mobile & Extension',
+        href: '/mobile-extension',
+        icon: Puzzle,
     },
     {
         label: 'Support',
