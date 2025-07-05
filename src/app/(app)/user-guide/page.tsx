@@ -23,6 +23,10 @@ const faqItems = [
         answer: "While our AI models are highly advanced, no detection tool can be 100% accurate. New methods for creating deepfakes and misinformation are constantly emerging. This tool is a powerful assistant for your judgment, but critical thinking and cross-referencing sources remain important."
     },
     {
+        question: "How can I spot misinformation myself?",
+        answer: "Beyond using our tool, developing critical thinking skills is key. Here are some tips:\n\n- **Check the Source:** Is it a reputable news organization or an unfamiliar blog? Look for an 'About Us' page.\n- **Read Beyond the Headline:** Headlines can be intentionally sensational to get clicks. Read the full article.\n- **Check the Author:** Is there an author? A quick search can tell you if they are credible.\n- **Look for Supporting Sources:** Does the article cite credible sources? Can you verify them?\n- **Check the Date:** Old news stories can be re-shared out of context.\n- **Is it a Joke?:** Satirical sites are popular. If it seems too outlandish, it might be satire.\n- **Check Your Biases:** We are all more likely to believe information that confirms our existing beliefs. Be objective.\n- **Ask the Experts:** Consult fact-checking websites when you are unsure."
+    },
+    {
         question: "Is my data safe when I use this service?",
         answer: "We take user privacy seriously. Uploaded media and text are analyzed on secure servers and are not stored long-term or used for any purpose other than providing you with the analysis report. We do not share your data with third parties."
     }
@@ -42,7 +46,7 @@ export default function UserGuidePage() {
                             <AccordionItem key={index} value={`item-${index}`}>
                                 <AccordionTrigger className="text-left">{item.question}</AccordionTrigger>
                                 <AccordionContent>
-                                    {item.answer}
+                                    <p className="whitespace-pre-line">{item.answer}</p>
                                 </AccordionContent>
                             </AccordionItem>
                         ))}
