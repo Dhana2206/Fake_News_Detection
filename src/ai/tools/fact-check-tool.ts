@@ -1,4 +1,3 @@
-'use server';
 /**
  * @fileOverview A fact-checking tool for Genkit.
  */
