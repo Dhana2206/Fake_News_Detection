@@ -35,7 +35,7 @@ function SubmitButton({ pending }: { pending: boolean }) {
 
 const getScoreInfo = (score: number): { level: string; color: string; indicatorClass: string; Icon: React.ElementType } => {
   if (score < 0.4) return { level: 'Low Trust', color: 'text-destructive', indicatorClass: 'bg-destructive', Icon: ShieldAlert };
-  if (score < 0.7) return { level: 'Medium Trust', color: 'text-yellow-500', indicatorClass: 'bg-yellow-500', Icon: ShieldAlert };
+  if (score < 0.7) return { level: 'Medium Trust', color: 'text-orange-500', indicatorClass: 'bg-orange-500', Icon: ShieldAlert };
   return { level: 'High Trust', color: 'text-green-500', indicatorClass: 'bg-green-500', Icon: ShieldCheck };
 };
 

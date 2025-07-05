@@ -37,7 +37,7 @@ function SubmitButton() {
 
 const getScoreInfo = (score: number): { level: string; color: string; indicatorClass: string; Icon: React.ElementType } => {
     if (score < 0.4) return { level: 'Low Trust', color: 'text-destructive', indicatorClass: 'bg-destructive', Icon: ShieldAlert };
-    if (score < 0.7) return { level: 'Medium Trust', color: 'text-yellow-500', indicatorClass: 'bg-yellow-500', Icon: ShieldAlert };
+    if (score < 0.7) return { level: 'Medium Trust', color: 'text-orange-500', indicatorClass: 'bg-orange-500', Icon: ShieldAlert };
     return { level: 'High Trust', color: 'text-green-500', indicatorClass: 'bg-green-500', Icon: ShieldCheck };
 };
 
@@ -77,7 +77,7 @@ export function LiveNewsScanner() {
                 <Accordion type="single" collapsible className="w-full">
                     {articles.map((article, index) => {
                         const scorePercent = Math.round(article.trustScore * 100);
-                        const { level, color, Icon } = getScoreInfo(article.trustScore);
+                        const { level, color, Icon, indicatorClass } = getScoreInfo(article.trustScore);
                         return (
                             <AccordionItem value={`item-${index}`} key={index}>
                                 <AccordionTrigger>
@@ -93,7 +93,7 @@ export function LiveNewsScanner() {
                                     <p className="text-sm text-muted-foreground">{article.summary}</p>
                                     <div>
                                         <p className="text-sm font-medium">Trust Score: <span className={color}>{level} ({scorePercent}%)</span></p>
-                                        <Progress value={scorePercent} className="mt-2 h-2" />
+                                        <Progress value={scorePercent} className="mt-2 h-2" indicatorClassName={indicatorClass} />
                                     </div>
                                     <div>
                                         <p className="text-sm font-medium">AI Analysis</p>
