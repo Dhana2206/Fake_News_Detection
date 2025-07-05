@@ -33,6 +33,7 @@ import {
   AtSign,
   Puzzle,
   Siren,
+  FileLock,
 } from 'lucide-react';
 
 const menuItems = [
@@ -98,6 +99,11 @@ const menuItems = [
         label: 'Mobile & Extension',
         href: '/mobile-extension',
         icon: Puzzle,
+    },
+    {
+        label: 'Blockchain Verification',
+        href: '/blockchain-verification',
+        icon: FileLock,
     },
     {
         label: 'Support',
