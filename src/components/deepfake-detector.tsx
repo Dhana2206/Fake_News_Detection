@@ -11,6 +11,7 @@ import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import { Loader2, ShieldAlert, ShieldCheck, Upload, Sparkles, RefreshCcw } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import Link from 'next/link';
 
 const initialState = {
   result: null,
@@ -118,7 +119,7 @@ export function DeepfakeDetector() {
               </CardHeader>
               <CardContent>
                 <div className="text-3xl font-bold">{confidencePercent}%</div>
-                <Progress value={confidencePercent} className="mt-2 h-3" />
+                <Progress value={confidencePercent} className="mt-2 h-3" indicatorClassName={isDeepfake ? 'bg-destructive' : 'bg-green-500'} />
               </CardContent>
             </Card>
           </div>
@@ -130,10 +131,15 @@ export function DeepfakeDetector() {
               <p className="text-sm text-muted-foreground whitespace-pre-wrap font-mono">{report}</p>
             </CardContent>
           </Card>
-          <Button onClick={handleReset} variant="outline" size="lg" className="w-full">
-            <RefreshCcw className="mr-2 h-4 w-4" />
-            Analyze Another File
-          </Button>
+          <div className="space-y-2">
+            <Button onClick={handleReset} variant="outline" size="lg" className="w-full">
+                <RefreshCcw className="mr-2 h-4 w-4" />
+                Analyze Another File
+            </Button>
+            <div className="text-center text-sm text-muted-foreground">
+                Think this result is incorrect? <Button variant="link" asChild className="p-0 h-auto"><Link href="/feedback">Let us know</Link></Button>
+            </div>
+          </div>
         </CardContent>
       </Card>
     )

@@ -6,9 +6,9 @@ export default function FeedbackPage() {
         <div className="p-4 md:p-6 lg:p-8">
             <Card>
                 <CardHeader>
-                    <CardTitle className="text-3xl">Feedback & Suggestions</CardTitle>
+                    <CardTitle className="text-3xl">Community Feedback & Reporting</CardTitle>
                     <CardDescription>
-                        Help us improve! Report a false positive/negative, suggest a feature, or share your thoughts.
+                        Your feedback is crucial for improving our detection models. By reporting incorrect analyses, you help train our system and contribute to a more trustworthy community.
                     </CardDescription>
                 </CardHeader>
                 <CardContent>

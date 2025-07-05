@@ -13,6 +13,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 import { Input } from './ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { Label } from './ui/label';
+import Link from 'next/link';
 
 const initialTextState = { result: null, error: null };
 const initialUrlState = { result: null, error: null };
@@ -178,10 +179,15 @@ export function FakeNewsChecker() {
            </Card>
           )}
           
-          <Button onClick={handleReset} variant="outline" size="lg" className="w-full">
-            <RefreshCcw className="mr-2 h-4 w-4" />
-            Analyze Something Else
-          </Button>
+          <div className="space-y-2">
+            <Button onClick={handleReset} variant="outline" size="lg" className="w-full">
+                <RefreshCcw className="mr-2 h-4 w-4" />
+                Analyze Something Else
+            </Button>
+            <div className="text-center text-sm text-muted-foreground">
+                Think this result is incorrect? <Button variant="link" asChild className="p-0 h-auto"><Link href="/feedback">Let us know</Link></Button>
+            </div>
+          </div>
         </CardContent>
       </Card>
     );
