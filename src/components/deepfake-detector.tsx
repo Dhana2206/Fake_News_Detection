@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useState, useRef, useEffect, useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import Image from 'next/image';
 import { handleDeepfakeAnalysis } from '@/app/actions';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -38,7 +38,7 @@ function SubmitButton({ disabled }: { disabled: boolean }) {
 }
 
 export function DeepfakeDetector() {
-  const [state, formAction] = useFormState(handleDeepfakeAnalysis, initialState);
+  const [state, formAction] = useActionState(handleDeepfakeAnalysis, initialState);
   const { toast } = useToast();
   const [preview, setPreview] = useState<string | null>(null);
   const [fileName, setFileName] = useState<string | null>(null);

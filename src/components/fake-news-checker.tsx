@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useEffect, useState, useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { handleFakeNewsAnalysis, handleSourceReputationAnalysis } from '@/app/actions';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
@@ -59,8 +59,8 @@ const getFactCheckInfo = (rating: string): { color: string; Icon: React.ElementT
 
 
 export function FakeNewsChecker() {
-  const [textState, textFormAction] = useFormState(handleFakeNewsAnalysis, initialTextState);
-  const [urlState, urlFormAction] = useFormState(handleSourceReputationAnalysis, initialUrlState);
+  const [textState, textFormAction] = useActionState(handleFakeNewsAnalysis, initialTextState);
+  const [urlState, urlFormAction] = useActionState(handleSourceReputationAnalysis, initialUrlState);
 
   const [formKey, setFormKey] = useState(Date.now());
   const { toast } = useToast();

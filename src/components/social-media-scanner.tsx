@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useState, useMemo } from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useEffect, useState, useMemo, useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { handleSocialMediaScan } from '@/app/actions';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -78,7 +78,7 @@ const getSocialIcon = (source: 'Twitter/X' | 'Facebook' | 'Telegram') => {
 
 
 export function SocialMediaScanner() {
-  const [state, formAction] = useFormState(handleSocialMediaScan, initialState);
+  const [state, formAction] = useActionState(handleSocialMediaScan, initialState);
   const [formKey, setFormKey] = useState(Date.now());
   const { toast } = useToast();
 

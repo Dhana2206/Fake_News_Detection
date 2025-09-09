@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useEffect, useState, useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import Image from 'next/image';
 import { handleLiveNewsScan } from '@/app/actions';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -44,7 +44,7 @@ const getScoreInfo = (score: number): { level: string; color: string; indicatorC
 
 
 export function LiveNewsScanner() {
-  const [state, formAction] = useFormState(handleLiveNewsScan, initialState);
+  const [state, formAction] = useActionState(handleLiveNewsScan, initialState);
   const [formKey, setFormKey] = useState(Date.now());
   const { toast } = useToast();
 
